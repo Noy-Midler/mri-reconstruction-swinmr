@@ -1,0 +1,25 @@
+# Main configuration file
+defaults:
+  - model: swinmr_pi
+  - dataset: ccpi
+  - mask: g1d30
+  - optimizer: adam
+  - _self_
+
+# General settings
+task: swinmr_CCpi_G1D30
+gpu_ids: [0, 1]
+dist: false
+n_channels: 1
+manual_seed: 42
+
+# Paths
+path:
+  root: "mri_recon"
+  pretrained_netG: null
+  pretrained_netE: null
+
+# Hydra settings
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
