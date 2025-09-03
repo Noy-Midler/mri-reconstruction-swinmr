@@ -1,0 +1,27 @@
+# Adam optimizer configuration
+train:
+  G_lossfn_type: "charbonnier"
+  G_lossfn_weight: 1.0
+  G_charbonnier_eps: 1e-9
+  alpha: 15
+  beta: 0.1
+  gamma: 0.0025
+  E_decay: 0.999
+  G_optimizer_type: "adam"
+  G_optimizer_lr: 2e-4
+  G_optimizer_wd: 0
+  G_optimizer_clipgrad: null
+  G_optimizer_reuse: true
+  G_scheduler_type: "MultiStepLR"
+  G_scheduler_milestones: [50000, 70000, 90000, 100000, 110000]
+  G_scheduler_gamma: 0.5
+  G_regularizer_orthstep: null
+  G_regularizer_clipstep: null
+  G_param_strict: true
+  E_param_strict: true
+  checkpoint_test: 10000
+  checkpoint_save: 10000
+  checkpoint_print: 200
+  is_early_stopping: false
+  early_stopping_num: 8
+  freeze_patch_embedding: false

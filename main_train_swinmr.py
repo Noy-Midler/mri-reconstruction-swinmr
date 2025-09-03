@@ -32,9 +32,12 @@ from tensorboardX import SummaryWriter
 from collections import OrderedDict
 from skimage.transform import resize
 import lpips
+import hydra
+from omegaconf import DictConfig
+@hydra.main(version_base=None, config_path="configs", config_name="config")
 
-
-def main(json_path=''):
+#def main(json_path=''):
+def main(cfg: DictConfig) -> None:
 
     '''
     # ----------------------------------------
@@ -42,13 +45,16 @@ def main(json_path=''):
     # ----------------------------------------
     '''
 
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--opt', type=str, default=json_path, help='Path to option JSON file.')
-    parser.add_argument('--launcher', default='pytorch', help='job launcher')
-    parser.add_argument('--local_rank', type=int, default=0)
+    #parser = argparse.ArgumentParser()
+    #parser.add_argument('--opt', type=str, default=json_path, help='Path to option JSON file.')
+    #parser.add_argument('--launcher', default='pytorch', help='job launcher')
+    #parser.add_argument('--local_rank', type=int, default=0)
     # parser.add_argument('--dist', default=False)
+    # Convert Hydra config to regular dict to allow dynamic keys
+    from omegaconf import OmegaConf
+    opt = OmegaConf.to_container(cfg, resolve=True)
 
-    opt = option.parse(parser.parse_args().opt, is_train=True)
+    #opt = option.parse(parser.parse_args().opt, is_train=True)
     # opt['dist'] = parser.parse_args().dist
 
     # distributed settings

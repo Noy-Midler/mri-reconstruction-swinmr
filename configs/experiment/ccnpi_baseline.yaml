@@ -1,0 +1,8 @@
+# @package _global_
+defaults:
+  - override /model: swinmr_npi
+  - override /dataset: ccnpi
+  - override /mask: g1d30
+  - override /optimizer: adam
+
+task: "swinmr_CCnpi_G1D30"
